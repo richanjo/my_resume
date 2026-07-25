@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           BASE RESET & TYPOGRAPHY
+           ======================================== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #FFFFFF;
+            color: #111111;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ========================================
+           PAGE CONTAINER
+           ======================================== */
+        .resume {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 48px 40px;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        /* ========================================
+           HEADER
+           ======================================== */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex: 1;
+        }
+
+        .profile-photo-wrapper {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 2px solid #E5E5E5;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .profile-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .profile-photo-wrapper .photo-default {
+            opacity: 1;
+        }
+
+        .profile-photo-wrapper .photo-hover {
+            opacity: 0;
+        }
+
+        .profile-photo-wrapper:hover .photo-default {
+            opacity: 0;
+        }
+
+        .profile-photo-wrapper:hover .photo-hover {
+            opacity: 1;
+        }
+
+        .profile-photo-wrapper:active .photo-default {
+            opacity: 0;
+        }
+
+        .profile-photo-wrapper:active .photo-hover {
+            opacity: 1;
+        }
+
+        .header-info {
+            flex: 1;
+        }
+
+        .header-name {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            color: #111111;
+        }
+
+        .header-titles {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #444444;
+            line-height: 1.5;
+        }
+
+        .header-contact {
+            text-align: right;
+            flex-shrink: 0;
+            min-width: 0;
+        }
+
+        .header-contact .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+            font-size: 0.78rem;
+            line-height: 1.7;
+            color: #333333;
+            white-space: nowrap;
+        }
+
+        .header-contact .contact-item svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: #111111;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .header-contact a {
+            color: #111111;
+            text-decoration: none;
+        }
+
+        .header-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #E5E5E5;
+            margin: 0 0 28px 0;
+        }
+
+        /* ========================================
+           SECTION
+           ======================================== */
+        .section {
+            margin-bottom: 28px;
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #111111;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #E5E5E5;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: #111111;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        /* ========================================
+           PROFESSIONAL SUMMARY
+           ======================================== */
+        .summary p {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: #333333;
+        }
+
+        /* ========================================
+           EDUCATION
+           ======================================== */
+        .edu-entry {
+            margin-bottom: 14px;
+        }
+
+        .edu-entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .edu-degree {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #111111;
+        }
+
+        .edu-school {
+            font-size: 0.82rem;
+            color: #444444;
+        }
+
+        .edu-meta {
+            font-size: 0.78rem;
+            color: #666666;
+        }
+
+        /* ========================================
+           WORK EXPERIENCE
+           ======================================== */
+        .work-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .work-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #111111;
+        }
+
+        .work-company {
+            font-size: 0.82rem;
+            color: #444444;
+        }
+
+        .work-date {
+            font-size: 0.78rem;
+            color: #666666;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .work-list {
+            margin-top: 8px;
+            padding-left: 18px;
+        }
+
+        .work-list li {
+            font-size: 0.82rem;
+            line-height: 1.65;
+            color: #333333;
+            margin-bottom: 3px;
+        }
+
+        /* ========================================
+           SKILLS
+           ======================================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 32px;
+        }
+
+        .skill-group h3 {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #111111;
+            margin-bottom: 4px;
+        }
+
+        .skill-group p {
+            font-size: 0.8rem;
+            color: #444444;
+            line-height: 1.55;
+        }
+
+        /* ========================================
+           PROJECTS
+           ======================================== */
+        .project-entry {
+            margin-bottom: 12px;
+        }
+
+        .project-entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .project-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #111111;
+        }
+
+        .project-desc {
+            font-size: 0.82rem;
+            color: #444444;
+        }
+
+        /* ========================================
+           CERTIFICATIONS
+           ======================================== */
+        .cert-list {
+            list-style: none;
+        }
+
+        .cert-list li {
+            font-size: 0.82rem;
+            line-height: 1.65;
+            color: #333333;
+            padding-left: 14px;
+            position: relative;
+            margin-bottom: 4px;
+        }
+
+        .cert-list li::before {
+            content: "\2014";
+            position: absolute;
+            left: 0;
+            color: #999999;
+        }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+        .footer {
+            margin-top: 8px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E5E5;
+            text-align: center;
+        }
+
+        .footer p {
+            font-size: 0.78rem;
+            color: #888888;
+            font-style: italic;
+        }
+
+        /* ========================================
+           CONTACT SECTION (BOTTOM)
+           ======================================== */
+        .contact-bottom {
+            margin-bottom: 24px;
+        }
+
+        .contact-bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 32px;
+        }
+
+        .contact-bottom-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: #333333;
+        }
+
+        .contact-bottom-item svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: #111111;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .contact-bottom-item a {
+            color: #111111;
+            text-decoration: none;
+        }
+
+        .contact-bottom-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* ========================================
+           ACTION BUTTONS (PRINT / DOWNLOAD)
+           ======================================== */
+        .action-bar {
+            display: flex;
+            justify-content: flex-start;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #111111;
+            background: #FFFFFF;
+            border: 1px solid #E5E5E5;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #F5F5F5;
+            border-color: #CCCCCC;
+        }
+
+        .action-btn svg {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: #111111;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ========================================
+           RESPONSIVE - LARGE DESKTOP
+           ======================================== */
+        @media (min-width: 1200px) {
+            .resume {
+                max-width: 860px;
+            }
+        }
+
+        /* ========================================
+           RESPONSIVE - SMALLER DESKTOP / LAPTOP
+           ======================================== */
+        @media (max-width: 1024px) {
+            .resume {
+                max-width: 100%;
+                padding: 40px 32px;
+            }
+
+            .header-name {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* ========================================
+           RESPONSIVE - TABLET LANDSCAPE / iPad LANDSCAPE
+           ======================================== */
+        @media (max-width: 900px) {
+            .resume {
+                padding: 36px 28px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .header-left {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+                justify-content: center;
+                flex: none;
+                width: 100%;
+            }
+
+            .header-info {
+                text-align: center;
+            }
+
+            .header-name {
+                font-size: 1.5rem;
+                text-align: center;
+            }
+
+            .header-titles {
+                text-align: center;
+            }
+
+            .profile-photo-wrapper {
+                width: 100px;
+                height: 100px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px 24px;
+            }
+
+            .contact-bottom-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .action-bar {
+                justify-content: center;
+            }
+        }
+
+        /* ========================================
+           RESPONSIVE - TABLET PORTRAIT / iPad
+           ======================================== */
+        @media (max-width: 768px) {
+            .resume {
+                padding: 32px 24px;
+            }
+
+            .header-name {
+                font-size: 1.4rem;
+            }
+
+            .header-titles {
+                font-size: 0.82rem;
+            }
+
+            .section {
+                margin-bottom: 24px;
+            }
+
+            .section-title {
+                font-size: 0.78rem;
+            }
+
+            .summary p,
+            .edu-degree,
+            .work-title,
+            .project-name {
+                font-size: 0.82rem;
+            }
+
+            .edu-school,
+            .work-company,
+            .project-desc,
+            .cert-list li,
+            .skill-group p {
+                font-size: 0.8rem;
+            }
+
+            .edu-meta,
+            .header-contact .contact-item,
+            .footer p {
+                font-size: 0.76rem;
+            }
+        }
+
+        /* ========================================
+           RESPONSIVE - SMALL TABLET / LARGE PHONE
+           ======================================== */
+        @media (max-width: 600px) {
+            .resume {
+                padding: 28px 22px;
+            }
+
+            .header-left {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+                justify-content: center;
+                flex: none;
+                width: 100%;
+            }
+
+            .header-info {
+                text-align: center;
+            }
+
+            .header-name {
+                font-size: 1.25rem;
+                text-align: center;
+            }
+
+            .header-titles {
+                text-align: center;
+            }
+
+            .profile-photo-wrapper {
+                width: 95px;
+                height: 95px;
+            }
+
+            .header-contact .contact-item {
+                font-size: 0.72rem;
+                gap: 6px;
+            }
+
+            .header-contact .contact-item svg {
+                width: 12px;
+                height: 12px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px 18px;
+            }
+        }
+
+        /* ========================================
+           RESPONSIVE - MOBILE PORTRAIT
+           ======================================== */
+        @media (max-width: 480px) {
+            .resume {
+                padding: 24px 18px;
+            }
+
+            .header-left {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .profile-photo-wrapper {
+                width: 90px;
+                height: 90px;
+            }
+
+            .header-name {
+                font-size: 1.15rem;
+                text-align: center;
+            }
+
+            .header-titles {
+                font-size: 0.78rem;
+                text-align: center;
+            }
+
+            .header-contact .contact-item {
+                justify-content: flex-start;
+                font-size: 0.7rem;
+                word-break: break-all;
+            }
+
+            .section {
+                margin-bottom: 22px;
+            }
+
+            .section-title {
+                font-size: 0.72rem;
+                margin-bottom: 10px;
+            }
+
+            .summary p,
+            .edu-degree,
+            .work-title,
+            .project-name {
+                font-size: 0.78rem;
+            }
+
+            .edu-school,
+            .work-company,
+            .project-desc,
+            .cert-list li,
+            .skill-group p {
+                font-size: 0.76rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .work-header {
+                flex-direction: column;
+                gap: 2px;
+            }
+
+            .work-list li {
+                font-size: 0.76rem;
+            }
+        }
+
+        /* ========================================
+           RESPONSIVE - VERY SMALL PHONES
+           ======================================== */
+        @media (max-width: 375px) {
+            .resume {
+                padding: 20px 16px;
+            }
+
+            .header-left {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+                justify-content: center;
+                flex: none;
+                width: 100%;
+            }
+
+            .header-name {
+                font-size: 1.05rem;
+                letter-spacing: 0;
+                text-align: center;
+            }
+
+            .header-titles {
+                font-size: 0.74rem;
+                text-align: center;
+            }
+
+            .profile-photo-wrapper {
+                width: 80px;
+                height: 80px;
+            }
+
+            .header-contact .contact-item {
+                font-size: 0.68rem;
+                gap: 5px;
+                line-height: 1.6;
+            }
+
+            .header-contact .contact-item svg {
+                width: 11px;
+                height: 11px;
+            }
+
+            .summary p,
+            .edu-degree,
+            .work-title,
+            .project-name {
+                font-size: 0.74rem;
+            }
+
+            .edu-school,
+            .work-company,
+            .project-desc,
+            .cert-list li,
+            .skill-group p {
+                font-size: 0.72rem;
+            }
+
+            .section-title {
+                font-size: 0.7rem;
+            }
+
+            .edu-meta {
+                font-size: 0.7rem;
+            }
+
+            .footer p {
+                font-size: 0.72rem;
+            }
+
+            .divider {
+                margin-bottom: 22px;
+            }
+        }
+
+        /* ========================================
+           PRINT STYLES
+           ======================================== */
+        @media print {
+            body {
+                font-size: 11pt;
+                background: #fff;
+            }
+
+            .resume {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+
+            .profile-photo-wrapper {
+                width: 90px;
+                height: 90px;
+            }
+
+            .action-bar {
+                display: none !important;
+            }
+
+            .footer {
+                display: none !important;
+            }
+
+            .section {
+                break-inside: avoid;
+            }
+
+            .header-contact a {
+                text-decoration: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="resume" role="main">
+
+        <!-- ========== HEADER ========== -->
+        <header class="header">
+            <div class="header-left">
+                <div class="profile-photo-wrapper">
+                    <img
+                        src="profile1.jpg"
+                        alt="Rich Anjo M. Capiloyan"
+                        class="photo-default"
+                        width="110"
+                        height="110"
+                    >
+                    <img
+                        src="profile2.png"
+                        alt="Rich Anjo M. Capiloyan"
+                        class="photo-hover"
+                        width="110"
+                        height="110"
+                    >
+                </div>
+                <div class="header-info">
+                    <h1 class="header-name">RICH ANJO M. CAPILOYAN</h1>
+                    <p class="header-titles">
+                        IT Instructor / Software Developer
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <hr class="divider">
+
+        <!-- ========== PROFESSIONAL SUMMARY ========== -->
+        <section class="section summary" aria-label="Professional Summary">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Professional Summary
+            </h2>
+            <p>
+                Full-stack web developer and educator with hands-on experience in building database-driven web applications, software systems, and interactive games. Skilled in modern frontend and backend technologies including PHP, ASP.NET, JavaScript, and Node.js, with a strong foundation in database design and optimization. Passionate about instructional technology and committed to delivering quality IT education while contributing to innovative development projects.
+            </p>
+        </section>
+
+        <!-- ========== EDUCATION ========== -->
+        <section class="section" aria-label="Education">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                Education
+            </h2>
+
+            <div class="edu-entry">
+                <p class="edu-degree">Master in Information Technology (Ongoing)</p>
+                <p class="edu-school">Davao del Norte State College</p>
+                <p class="edu-meta">2024 &ndash; Present</p>
+            </div>
+
+            <div class="edu-entry">
+                <p class="edu-degree">Bachelor of Science in Information Technology</p>
+                <p class="edu-school">Davao Oriental State University</p>
+                <p class="edu-meta">2018 &ndash; 2022 &nbsp;&middot;&nbsp; Graduated Cum Laude</p>
+            </div>
+        </section>
+
+        <!-- ========== WORK EXPERIENCE ========== -->
+        <section class="section" aria-label="Work Experience">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                Work Experience
+            </h2>
+
+            <div class="edu-entry">
+                <div class="work-header">
+                    <div>
+                        <p class="work-title">Instructor I / Software Developer</p>
+                        <p class="work-company">Davao Oriental State University</p>
+                    </div>
+                    <span class="work-date">2024 &ndash; Present</span>
+                </div>
+                <ul class="work-list">
+                    <li>Teach Information Technology and Game Development courses</li>
+                    <li>Teach Programming and Web Technologies</li>
+                    <li>Develop and maintain university web systems</li>
+                    <li>Create instructional modules and laboratory activities</li>
+                    <li>Design and optimize database-driven applications</li>
+                    <li>Support student software development projects</li>
+                </ul>
+            </div>
+
+            <div class="edu-entry">
+                <div class="work-header">
+                    <div>
+                        <p class="work-title">Data Controller I</p>
+                        <p class="work-company">Department of Agriculture RFO XI</p>
+                    </div>
+                    <span class="work-date">2023 &ndash; 2024</span>
+                </div>
+                <ul class="work-list">
+                    <li>Managed and processed agricultural data records and reports</li>
+                    <li>Maintained accurate data entry and database integrity</li>
+                    <li>Generated reports for regional agricultural programs</li>
+                </ul>
+            </div>
+
+            <div class="edu-entry">
+                <div class="work-header">
+                    <div>
+                        <p class="work-title">Field Validation Team &ndash; Documentor</p>
+                        <p class="work-company">Department of Agrarian Reform, Davao Oriental</p>
+                    </div>
+                    <span class="work-date">2022</span>
+                </div>
+                <ul class="work-list">
+                    <li>Conducted field validation and documentation of agrarian reform beneficiaries</li>
+                    <li>Collected and organized field data and supporting documents</li>
+                    <li>Prepared validation reports for program compliance</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========== TECHNICAL SKILLS ========== -->
+        <section class="section" aria-label="Technical Skills">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                Technical Skills
+            </h2>
+
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h3>Frontend</h3>
+                    <p>HTML5, CSS3, Bootstrap, JavaScript, jQuery, Tailwind, Laravel, ASP.NET Framework</p>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Backend</h3>
+                    <p>PHP, ASP.NET C#, Node.js</p>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Databases</h3>
+                    <p>MySQL, SQL Server, SQLite, SupaBase, MongoDB</p>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Database Management</h3>
+                    <p>Database Design, Optimization, Data Modeling, Query Tuning</p>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Programming</h3>
+                    <p>PHP, C#, Node.js, C, C++, Python, Java</p>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Machine Learning</h3>
+                    <p>Data Analysis, Model Training, Predictive Analytics</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== PROJECTS ========== -->
+        <section class="section" aria-label="Projects">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+                Projects
+            </h2>
+
+            <div class="project-entry">
+                <p class="project-name">DOrSU GradTracer</p>
+                <p class="project-desc">Graduate Tracking and Employability Management System</p>
+            </div>
+
+            <div class="project-entry">
+                <p class="project-name">Student Portal System</p>
+                <p class="project-desc">Enrollment, grades, schedules, and student management platform</p>
+            </div>
+
+            <div class="project-entry">
+                <p class="project-name">Integrated Electronic School Management System</p>
+                <p class="project-desc">University transaction system handling enrollment, student records, scheduling, and academic management</p>
+            </div>
+
+            <div class="project-entry">
+                <p class="project-name">DOrSU Faculty Evaluation System</p>
+                <p class="project-desc">Faculty performance evaluation and assessment platform</p>
+            </div>
+        </section>
+
+        <!-- ========== CONTACT (BOTTOM) ========== -->
+        <section class="section contact-bottom" aria-label="Contact Information">
+            <h2 class="section-title">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Contact
+            </h2>
+            <div class="contact-bottom-grid">
+                <div class="contact-bottom-item">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
+                    <span>richanjo.capiloyan@dorsu.edu.ph</span>
+                </div>
+                <div class="contact-bottom-item">
+                    <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                    <a href="https://github.com/richanjo" target="_blank" rel="noopener">github.com/richanjo</a>
+                </div>
+                <div class="contact-bottom-item">
+                    <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="2.5"/><path d="M2 21V7a5 5 0 015-5h6a5 5 0 015 5v4"/><rect x="16" y="8" width="6" height="13" rx="1"/><line x1="17.5" y1="11.5" x2="20.5" y2="11.5"/><line x1="19" y1="10" x2="19" y2="13"/></svg>
+                    <a href="https://www.behance.net/capiloyanrichanjo" target="_blank" rel="noopener">behance.net/capiloyanrichanjo</a>
+                </div>
+                <div class="contact-bottom-item">
+                    <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Mati City, Davao Oriental, Philippines</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== ACTION BUTTONS ========== -->
+        <div class="action-bar">
+            <button class="action-btn" onclick="window.print()" aria-label="Print resume">
+                <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Print
+            </button>
+        </div>
+
+        <!-- ========== FOOTER ========== -->
+        <footer class="footer">
+            <p>Available for Web Development, Software Development, and IT Instruction.</p>
+        </footer>
+
+    </main>
+</body>
+</html>
